@@ -1,0 +1,38 @@
+# Versao 3 - sincronismo + colisao + verificacao de integridade (modo 3)
+direction: right
+
+ocioso: "OCIOSO\nLED azul piscando"
+tx: "TX (5 s)\nLED azul\nSYNC + quadro STX|TAM|DADOS|CRC8|ETX a cada 1 s\nouve o canal apos cada byte"
+espera: "ESPERA (200 a 1500 ms aleatorio)\nvermelho = colisao\namarelo = canal ocupado"
+
+rx: "RX (5 s) - LED verde" {
+  aguarda: "AGUARDA STX"
+  tam: "LE TAM"
+  dados: "LE TAM bytes"
+  crc: "LE CRC"
+  fim: "LE ETX"
+  ok: "INTEGRA\npulso branco"
+  erro: "CORROMPIDA\npulso magenta"
+
+  aguarda -> tam: "STX"
+  tam -> dados: "1 <= TAM <= 32"
+  tam -> erro: "TAM invalido"
+  dados -> crc: "TAM bytes lidos"
+  dados -> erro: "50 ms sem byte\n(mensagem incompleta)"
+  crc -> fim
+  fim -> ok: "ETX e CRC confere"
+  fim -> erro: "sem ETX ou CRC diferente"
+  ok -> aguarda
+  erro -> aguarda
+}
+
+ocioso -> tx: "botao e canal livre / envia SYNC"
+ocioso -> espera: "botao e canal ocupado"
+ocioso -> rx: "recebeu SYNC"
+tx -> espera: "COLISAO: chegou byte enquanto transmite"
+tx -> rx: "passaram 5 s ou parceiro iniciou (ultimos 0,5 s)"
+rx -> tx: "passaram 5 s e canal livre / envia SYNC"
+rx -> espera: "passaram 5 s e canal ocupado"
+rx -> rx: "SYNC fora de quadro / realinha a janela"
+espera -> rx: "chegou byte"
+espera -> tx: "tempo acabou e canal livre / envia SYNC"

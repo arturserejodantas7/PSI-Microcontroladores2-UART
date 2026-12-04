@@ -1,0 +1,13 @@
+# Versao 1 - sincronismo por botao (modo 1). Exporte como v1_sincronismo.svg
+direction: right
+
+ocioso: "OCIOSO\nLED azul piscando"
+tx: "TX (5 s)\nLED azul\nenvia 'msg n' a cada 1 s"
+rx: "RX (5 s)\nLED verde\nmsg recebida = pulso branco"
+
+ocioso -> tx: "botao / envia SYNC"
+ocioso -> rx: "recebeu SYNC"
+tx -> rx: "passaram 5 s"
+rx -> tx: "passaram 5 s"
+rx -> tx: "botao / envia SYNC"
+rx -> rx: "recebeu SYNC / realinha a janela"

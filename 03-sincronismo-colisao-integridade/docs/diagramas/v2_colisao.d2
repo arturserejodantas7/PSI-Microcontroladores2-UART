@@ -1,0 +1,20 @@
+# Versao 2 - sincronismo + sincronismo periodico + deteccao de colisao (modo 2)
+direction: right
+
+ocioso: "OCIOSO\nLED azul piscando"
+tx: "TX (5 s)\nLED azul\nSYNC no inicio + 'msg n' a cada 1 s\nouve o canal apos cada byte"
+rx: "RX (5 s)\nLED verde\nmsg recebida = pulso branco"
+espera: "ESPERA (200 a 1500 ms aleatorio)\nvermelho = colisao\namarelo = canal ocupado"
+
+ocioso -> tx: "botao e canal livre / envia SYNC"
+ocioso -> espera: "botao e canal ocupado"
+ocioso -> rx: "recebeu SYNC"
+tx -> espera: "COLISAO: chegou byte enquanto transmite\n(antes dos ultimos 0,5 s)"
+tx -> rx: "passaram 5 s"
+tx -> rx: "chegou byte nos ultimos 0,5 s\n(parceiro iniciou a janela dele)"
+rx -> tx: "passaram 5 s e canal livre / envia SYNC"
+rx -> espera: "passaram 5 s e canal ocupado"
+rx -> rx: "recebeu SYNC / realinha a janela"
+rx -> tx: "botao e canal livre / envia SYNC"
+espera -> rx: "chegou byte (o parceiro ficou com o canal)"
+espera -> tx: "tempo acabou e canal livre / envia SYNC"

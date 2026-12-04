@@ -1,0 +1,50 @@
+# Teste automatizado (tests/host/simulacao.c): placas A e B emuladas
+# T2 comparacao no modo 1 | placa A | modo 1
+# botao A em t=1000 ms, botao B em t=13000 ms
+
+=== Aula 12: sincronismo, colisao e integridade | modo 1 ===
+[      0] modo 1 - aguardando botao ou SYNC
+[   1000] (botao da placa A pressionado)
+[   1000] -> TX (botao) + SYNC
+[   1200] TX 'msg 0'
+[   2200] TX 'msg 1'
+[   3200] TX 'msg 2'
+[   4200] TX 'msg 3'
+[   5200] TX 'msg 4'
+[   6000] -> RX (fim da janela TX)
+[   6201] RX ok 'msg 0'
+[   7201] RX ok 'msg 1'
+[   8201] RX ok 'msg 2'
+[   9201] RX ok 'msg 3'
+[  10000] RESUMO estado=RX tx=5 rx_ok=4 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=0
+[  10201] RX ok 'msg 4'
+[  11000] -> TX (fim da janela RX)
+[  11200] TX 'msg 5'
+[  12200] TX 'msg 6'
+[  13200] TX 'msg 7'
+[  14200] TX 'msg 8'
+[  15200] TX 'msg 9'
+[  16000] -> RX (fim da janela TX)
+[  16201] RX ok 'msg 8'
+[  17201] RX ok 'msg 9'
+[  20000] RESUMO estado=RX tx=10 rx_ok=7 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=0
+[  21000] -> TX (fim da janela RX)
+[  21200] TX 'msg 10'
+[  22200] TX 'msg 11'
+[  23200] TX 'msg 12'
+[  24200] TX 'msg 13'
+[  25200] TX 'msg 14'
+[  26000] -> RX (fim da janela TX)
+[  26200] RX ok 'msg 13'
+[  27200] RX ok 'msg 14'
+[  30000] RESUMO estado=RX tx=15 rx_ok=9 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=0
+[  31000] -> TX (fim da janela RX)
+[  31200] TX 'msg 15'
+[  32200] TX 'msg 16'
+[  33200] TX 'msg 17'
+[  34200] TX 'msg 18'
+[  35200] TX 'msg 19'
+[  36000] -> RX (fim da janela TX)
+[  36200] RX ok 'msg 18'
+[  37200] RX ok 'msg 19'
+[  40000] RESUMO estado=RX tx=20 rx_ok=11 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=0

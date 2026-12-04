@@ -1,0 +1,3 @@
+# Teste automatizado (tests/host): main.c do echo_bot com UART emulada
+Hello! I'm your echo bot.
+Tell me something and press enter:

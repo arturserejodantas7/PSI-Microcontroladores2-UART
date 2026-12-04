@@ -1,0 +1,5 @@
+# Teste automatizado (tests/host): main.c do echo_bot com UART emulada
+# ct3 - Linha longa (50 caracteres, buffer de 32)
+> enviado: "AAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBBBBBBBBBB\r"
+< recebido:
+Echo: AAAAAAAAAAAAAAAAAAAAAAAAABBBBBB

@@ -1,0 +1,9 @@
+build/
+**/build/
+*.pyc
+__pycache__/
+03-sincronismo-colisao-integridade/tests/host/teste_quadro
+03-sincronismo-colisao-integridade/tests/host/simulacao
+02-comunicacao-uart/tests/host/sim_echo
+02-comunicacao-uart/tests/host/sim_txrx
+*.o

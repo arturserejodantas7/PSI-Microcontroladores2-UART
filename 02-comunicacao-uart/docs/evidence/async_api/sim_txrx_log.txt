@@ -1,0 +1,44 @@
+# Teste automatizado (tests/host): main.c do txrx_5s com UART e tempo emulados
+
+[0 ms] Loop 0:
+Sending 3 packets (packet size: 5)
+Packet: 0
+Packet: 1
+Packet: 2
+>>> [2000 ms] PC envia "Durante TX" (janela TX: deve ser descartado)
+[5000 ms] RX is now enabled
+>>> [6000 ms] PC envia "Hello"
+UART callback: RX_RDY
+Data (HEX): 48 65 6C 6C 6F
+Data (ASCII): Hello
+[10000 ms] RX is now disabled
+
+[10000 ms] Loop 1:
+Sending 3 packets (packet size: 5)
+Packet: 0
+Packet: 1
+Packet: 2
+[15000 ms] RX is now enabled
+>>> [16000 ms] PC envia "Hello"
+UART callback: RX_RDY
+Data (HEX): 48 65 6C 6C 6F
+Data (ASCII): Hello
+[20000 ms] RX is now disabled
+
+[20000 ms] Loop 2:
+Sending 3 packets (packet size: 5)
+Packet: 0
+Packet: 1
+Packet: 2
+[25000 ms] RX is now enabled
+>>> [26000 ms] PC envia "Hello"
+UART callback: RX_RDY
+Data (HEX): 48 65 6C 6C 6F
+Data (ASCII): Hello
+[30000 ms] RX is now disabled
+
+[30000 ms] Loop 3:
+Sending 3 packets (packet size: 5)
+Packet: 0
+Packet: 1
+Packet: 2

@@ -1,0 +1,10 @@
+/*
+ * Plano B: usar a UART0 (D0 = PTA1 RX, D1 = PTA2 TX) como enlace, caso a
+ * UART2 nao funcione. Usar junto com enlace_uart0.conf (desliga o console,
+ * senao o log iria para a outra placa). Sem log: os testes ficam so no LED.
+ */
+/ {
+	aliases {
+		link-uart = &uart0;
+	};
+};

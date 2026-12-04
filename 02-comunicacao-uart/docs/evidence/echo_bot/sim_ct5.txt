@@ -1,0 +1,6 @@
+# Teste automatizado (tests/host): main.c do echo_bot com UART emulada
+# ct5 - Terminal que envia CR+LF no Enter
+> enviado: "um\r\ndois\r\n"
+< recebido:
+Echo: um
+Echo: dois

@@ -1,0 +1,64 @@
+# Teste automatizado (tests/host/simulacao.c): placas A e B emuladas
+# T2 colisao (botao B no TX de A) | placa B | modo 2
+# botao A em t=1000 ms, botao B em t=13000 ms
+
+=== Aula 12: sincronismo, colisao e integridade | modo 2 ===
+[     37] modo 2 - aguardando botao ou SYNC
+[   1037] -> RX (SYNC recebido)
+[   1237] RX ok 'msg 0'
+[   2237] RX ok 'msg 1'
+[   3237] RX ok 'msg 2'
+[   4237] RX ok 'msg 3'
+[   5237] RX ok 'msg 4'
+[   6037] -> TX (fim da janela RX) + SYNC
+[   6237] TX 'msg 0'
+[   7237] TX 'msg 1'
+[   8237] TX 'msg 2'
+[   9237] TX 'msg 3'
+[  10037] RESUMO estado=TX tx=4 rx_ok=5 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=1
+[  10237] TX 'msg 4'
+[  11037] -> RX (fim da janela TX)
+[  11038] -> RX (SYNC recebido, janela realinhada)
+[  11238] RX ok 'msg 5'
+[  12238] RX ok 'msg 6'
+[  13037] (botao da placa B pressionado)
+[  13037] -> TX (botao) + SYNC
+[  13237] TX 'msg 5'
+[  14237] TX 'msg 6'
+[  15237] TX 'msg 7'
+[  16237] TX 'msg 8'
+[  17237] TX 'msg 9'
+[  18037] -> RX (fim da janela TX)
+[  18238] -> RX (SYNC recebido, janela realinhada)
+[  18438] RX ok 'msg 7'
+[  19438] RX ok 'msg 8'
+[  20038] RESUMO estado=RX tx=10 rx_ok=9 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=3
+[  20439] RX ok 'msg 9'
+[  21439] RX ok 'msg 10'
+[  22439] RX ok 'msg 11'
+[  23238] -> TX (fim da janela RX) + SYNC
+[  23438] TX 'msg 10'
+[  24438] TX 'msg 11'
+[  25438] TX 'msg 12'
+[  26438] TX 'msg 13'
+[  27438] TX 'msg 14'
+[  28238] -> RX (fim da janela TX)
+[  28240] -> RX (SYNC recebido, janela realinhada)
+[  28440] RX ok 'msg 12'
+[  29440] RX ok 'msg 13'
+[  30038] RESUMO estado=RX tx=15 rx_ok=14 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=4
+[  30440] RX ok 'msg 14'
+[  31440] RX ok 'msg 15'
+[  32440] RX ok 'msg 16'
+[  33240] -> TX (fim da janela RX) + SYNC
+[  33440] TX 'msg 15'
+[  34440] TX 'msg 16'
+[  35440] TX 'msg 17'
+[  36440] TX 'msg 18'
+[  37440] TX 'msg 19'
+[  38240] -> RX (fim da janela TX)
+[  38241] -> RX (SYNC recebido, janela realinhada)
+[  38441] RX ok 'msg 17'
+[  39441] RX ok 'msg 18'
+[  40039] RESUMO estado=RX tx=20 rx_ok=19 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=5
+[  40442] RX ok 'msg 19'

@@ -1,0 +1,79 @@
+# Saida real de 'make -C tests/host' (testes no PC, sem placa)
+# Gerado em 2026-12-04 com gcc 13
+
+U1 CRC-8 do vetor padrao "123456789" = 0xF4
+U2 quadro integro e aceito
+U3 1 bit trocado no conteudo -> erro de CRC
+U4 mensagem cortada + silencio -> erro de tamanho
+U5 ETX errado -> erro de fim; TAM invalido -> erro de tamanho
+U6 SYNC fora do quadro e detectado; 0x16 dentro do quadro e dado
+U7 lixo antes do STX e ignorado (ressincroniza no proximo quadro)
+U8 modo texto: linha, linha vazia, SYNC e timeout
+TESTES UNITARIOS: OK (0 falha(s))
+S1 modo 1: botao em A sincroniza (A transmite, B recebe)
+    A.m.est == EST_TX && B.m.est == EST_RX                         ok
+    A.led == COR_AZUL && B.led != COR_AZUL                         ok
+    A.m.est == EST_RX && B.m.est == EST_TX                         ok
+    A enviou 20, B recebeu 20 | B enviou 20, A recebeu 20
+    sobrep == 0                                                    ok
+    B.m.c.rx_ok == A.m.c.tx_ok && A.m.c.rx_ok == B.m.c.tx_ok && A.m.c.tx_ok >= 15 ok
+S2 modo 1: botao de B apertado no meio do TX de A (falha esperada)
+    ms com bytes das duas no fio: 3 | colisoes detectadas: 0 | perdidas: 30
+    A.m.c.colisoes + B.m.c.colisoes == 0                           ok
+    (A.m.c.tx_ok - B.m.c.rx_ok) + (B.m.c.tx_ok - A.m.c.rx_ok) >= 10 ok
+S3 modo 2: mesmo cenario -> colisao detectada e sincronismo recuperado
+    colisoes detectadas: A=1 B=0 | canal ocupado: A=0 B=0
+    A.m.c.colisoes + B.m.c.colisoes >= 1                           ok
+    de 30 s a 60 s: A->B 15/15, B->A 15/15, ms com bytes das duas: 0
+    sobrep == 0 && B.m.c.rx_ok - b_rx == A.m.c.tx_ok - a_tx && A.m.c.tx_ok - a_tx >= 10 ok
+    A.m.c.rx_ok - a_rx == B.m.c.tx_ok - b_tx && B.m.c.tx_ok - b_tx >= 10 ok
+S4 modo 2: botoes das duas placas no mesmo instante
+    colisoes: A=0 B=0 | canal ocupado: A=0 B=1 | estados: A=RX B=TX
+    A.m.c.colisoes + B.m.c.colisoes + A.m.c.canal_ocupado + B.m.c.canal_ocupado >= 1 ok
+    sobrep == 0 && B.m.c.rx_ok - b_rx == A.m.c.tx_ok - a_tx && A.m.c.tx_ok - a_tx >= 10 ok
+S5 modo 3: A injeta erros (1 a cada 3 com CRC errado, 1 a cada 3 truncada)
+    B recebeu: ok=7 erro_crc=7 erro_tam=6 erro_fim=0 (A enviou 20)
+    A recebeu: ok=20 erros=0 (B enviou 20, sem injecao)
+    B.m.c.rx_ok + B.m.c.rx_erro_crc + B.m.c.rx_erro_tam == A.m.c.tx_ok ok
+    B.m.c.rx_erro_crc >= 6 && B.m.c.rx_erro_tam >= 6 && B.m.c.rx_ok >= 6 ok
+    A.m.c.rx_ok == B.m.c.tx_ok && A.m.c.rx_erro_crc + A.m.c.rx_erro_tam == 0 ok
+S6 regressao modo 3: sincronismo e colisao continuam funcionando
+    A.m.c.tx_ok > 0 && B.m.c.rx_ok == A.m.c.tx_ok                  ok
+    A.m.c.colisoes + B.m.c.colisoes >= 1                           ok
+    sobrep == 0 && B.m.c.rx_ok - b_rx == A.m.c.tx_ok - a_tx && A.m.c.tx_ok - a_tx >= 10 ok
+SIMULACAO: OK (0 falha(s))
+
+# Log detalhado do cenario S3 (colisao no modo 2), trecho 12,9 s a 24 s
+S3 modo 2: mesmo cenario -> colisao detectada e sincronismo recuperado
+  [ 13000] B: -> TX (botao) + SYNC
+  [ 13000] A: COLISAO: recebeu dados na janela TX
+  [ 13000] A: -> ESPERA 1008 ms (colisao)
+  [ 13200] B: TX 'msg 5'
+  [ 13201] A: -> RX (parceiro ocupou o canal)
+  [ 13202] A: RX ok 'msg 5'
+  [ 14200] B: TX 'msg 6'
+  [ 14201] A: RX ok 'msg 6'
+  [ 15200] B: TX 'msg 7'
+  [ 15201] A: RX ok 'msg 7'
+  [ 16200] B: TX 'msg 8'
+  [ 16201] A: RX ok 'msg 8'
+  [ 17200] B: TX 'msg 9'
+  [ 17201] A: RX ok 'msg 9'
+  [ 18000] B: -> RX (fim da janela TX)
+  [ 18201] A: -> TX (fim da janela RX) + SYNC
+  [ 18201] B: -> RX (SYNC recebido, janela realinhada)
+  [ 18401] A: TX 'msg 7'
+  [ 18401] B: RX ok 'msg 7'
+  [ 19401] A: TX 'msg 8'
+  [ 19401] B: RX ok 'msg 8'
+  [ 20401] A: TX 'msg 9'
+  [ 20401] B: RX ok 'msg 9'
+  [ 21401] A: TX 'msg 10'
+  [ 21401] B: RX ok 'msg 10'
+  [ 22401] A: TX 'msg 11'
+  [ 22401] B: RX ok 'msg 11'
+  [ 23200] B: -> TX (fim da janela RX) + SYNC
+  [ 23201] A: -> RX (parceiro iniciou TX)
+  [ 23202] A: -> RX (SYNC recebido, janela realinhada)
+  [ 23400] B: TX 'msg 10'
+  [ 23401] A: RX ok 'msg 10'

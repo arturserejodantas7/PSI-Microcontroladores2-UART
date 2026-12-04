@@ -1,0 +1,33 @@
+# Diagrama de sequencia - TX/RX alternado de 5 s (exporte txrx_5s.svg)
+shape: sequence_diagram
+
+pc: PC (terminal serial)
+uart: UART0 (driver)
+isr: ISR uart_isr
+fila: Fila fila_rx
+main: Thread main
+
+main -> uart: "uart_irq_callback_user_data_set + uart_irq_rx_enable"
+
+"Janela TX (5 s)": {
+  main -> isr: "rx_habilitado = 0"
+  main -> pc: "Loop N: Sending 3 packets (packet size: 5)"
+  main -> pc: "Packet: 0 / Packet: 1 / Packet: 2"
+  pc -> uart: "bytes enviados agora"
+  uart -> isr: "interrupcao RX"
+  isr -> isr: "RX desabilitado: descarta"
+  main -> main: "dorme ate completar 5 s"
+}
+
+"Janela RX (5 s)": {
+  main -> fila: "k_msgq_purge"
+  main -> isr: "rx_habilitado = 1"
+  main -> pc: "RX is now enabled"
+  pc -> uart: "Hello"
+  uart -> isr: "interrupcao RX (5 bytes)"
+  isr -> fila: "k_msgq_put(byte)"
+  fila -> main: "k_msgq_get ate 20 ms de silencio"
+  main -> pc: "Data (HEX): 48 65 6C 6C 6F / Data (ASCII): Hello"
+  main -> isr: "aos 5 s: rx_habilitado = 0"
+  main -> pc: "RX is now disabled"
+}

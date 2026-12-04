@@ -1,0 +1,5 @@
+# Teste automatizado (tests/host): main.c do echo_bot com UART emulada
+# ct1 - Eco basico
+> enviado: "Hello World!\r"
+< recebido:
+Echo: Hello World!

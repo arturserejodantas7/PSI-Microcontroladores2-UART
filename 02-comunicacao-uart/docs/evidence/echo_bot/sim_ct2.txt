@@ -1,0 +1,4 @@
+# Teste automatizado (tests/host): main.c do echo_bot com UART emulada
+# ct2 - Linha vazia (so Enter)
+> enviado: "\r"
+< recebido:

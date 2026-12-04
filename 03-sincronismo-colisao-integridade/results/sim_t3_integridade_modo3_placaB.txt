@@ -1,0 +1,47 @@
+# Teste automatizado (tests/host/simulacao.c): placas A e B emuladas
+# T3 integridade (A injeta erros) | placa B | modo 3
+# botao A em t=1000 ms
+
+=== Aula 12: sincronismo, colisao e integridade | modo 3 ===
+[     37] modo 3 - aguardando botao ou SYNC
+[   1037] -> RX (SYNC recebido)
+[   1237] RX ok 'msg 0'
+[   2237] RX ERRO de integridade: CRC nao confere
+[   3288] RX ERRO de integridade: mensagem incompleta (TAM)
+[   4237] RX ok 'msg 3'
+[   5237] RX ERRO de integridade: CRC nao confere
+[   6037] -> TX (fim da janela RX) + SYNC
+[   6237] TX 'msg 0'
+[   7237] TX 'msg 1'
+[   8237] TX 'msg 2'
+[   9237] TX 'msg 3'
+[  10037] RESUMO estado=TX tx=4 rx_ok=2 erro_crc=2 erro_tam=1 colisoes=0 ocupado=0 sync=1
+[  10237] TX 'msg 4'
+[  11037] -> RX (fim da janela TX)
+[  11038] -> RX (SYNC recebido, janela realinhada)
+[  11289] RX ERRO de integridade: mensagem incompleta (TAM)
+[  12238] RX ok 'msg 6'
+[  13238] RX ERRO de integridade: CRC nao confere
+[  14289] RX ERRO de integridade: mensagem incompleta (TAM)
+[  15238] RX ok 'msg 9'
+[  16038] -> TX (fim da janela RX) + SYNC
+[  16238] TX 'msg 5'
+[  17238] TX 'msg 6'
+[  18238] TX 'msg 7'
+[  19238] TX 'msg 8'
+[  20038] RESUMO estado=TX tx=9 rx_ok=4 erro_crc=3 erro_tam=3 colisoes=0 ocupado=0 sync=2
+[  20238] TX 'msg 9'
+[  21038] -> RX (fim da janela TX)
+[  21040] -> RX (SYNC recebido, janela realinhada)
+[  21240] RX ERRO de integridade: CRC nao confere
+[  22291] RX ERRO de integridade: mensagem incompleta (TAM)
+[  23240] RX ok 'msg 12'
+[  24240] RX ERRO de integridade: CRC nao confere
+[  25291] RX ERRO de integridade: mensagem incompleta (TAM)
+[  26040] -> TX (fim da janela RX) + SYNC
+[  26240] TX 'msg 10'
+[  27240] TX 'msg 11'
+[  28240] TX 'msg 12'
+[  29240] TX 'msg 13'
+[  30038] RESUMO estado=TX tx=14 rx_ok=5 erro_crc=5 erro_tam=5 colisoes=0 ocupado=0 sync=3
+[  30240] TX 'msg 14'

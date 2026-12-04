@@ -1,0 +1,48 @@
+/*
+ * Enlace entre as placas na UART2 + botao de sincronismo.
+ *
+ * O devicetree do KL25Z no Zephyr 4.2 so declara a UART0 (que e o console
+ * via USB), entao a UART2 e declarada aqui (registradores 0x4006C000,
+ * IRQ 14, clock do barramento, gate SIM_SCGC4 bit 12).
+ *
+ *   PTE22 = UART2_TX (ALT4)  -> ligar no PTE23 da outra placa
+ *   PTE23 = UART2_RX (ALT4)  <- ligar no PTE22 da outra placa
+ *   GND   <-> GND da outra placa
+ *   PTD4 (D2) -> botao -> GND (pull-up interno, porta D gera interrupcao)
+ */
+
+&pinctrl {
+	uart2_default: uart2_default {
+		group0 {
+			pinmux = <UART2_TX_PTE22>,
+				 <UART2_RX_PTE23>;
+			drive-strength = "low";
+			slew-rate = "slow";
+		};
+	};
+};
+
+/ {
+	soc {
+		uart2: uart@4006c000 {
+			compatible = "nxp,kinetis-uart";
+			reg = <0x4006c000 0x1000>;
+			interrupts = <14 0>;
+			interrupt-names = "status";
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x1034 12>;
+			current-speed = <115200>;
+			pinctrl-0 = <&uart2_default>;
+			pinctrl-names = "default";
+			status = "okay";
+		};
+	};
+
+	aliases {
+		link-uart = &uart2;
+	};
+};
+
+/* sw0 da placa aponta para um pino sem botao; troca para o botao externo */
+&user_button_0 {
+	gpios = <&gpiod 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+};

@@ -1,0 +1,49 @@
+# Teste automatizado (tests/host/simulacao.c): placas A e B emuladas
+# T3 integridade (A injeta erros) | placa A | modo 3 com injecao de erros
+# botao A em t=1000 ms
+
+=== Aula 12: sincronismo, colisao e integridade | modo 3 ===
+[      0] modo 3 (com injecao de erros) - aguardando botao ou SYNC
+[   1000] (botao da placa A pressionado)
+[   1000] -> TX (botao) + SYNC
+[   1200] TX 'msg 0'
+[   2200] TX 'msg 1' [erro injetado: conteudo]
+[   3200] TX 'msg 2' [erro injetado: truncada]
+[   4200] TX 'msg 3'
+[   5200] TX 'msg 4' [erro injetado: conteudo]
+[   6000] -> RX (fim da janela TX)
+[   6001] -> RX (SYNC recebido, janela realinhada)
+[   6201] RX ok 'msg 0'
+[   7201] RX ok 'msg 1'
+[   8201] RX ok 'msg 2'
+[   9201] RX ok 'msg 3'
+[  10000] RESUMO estado=RX tx=5 rx_ok=4 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=1
+[  10201] RX ok 'msg 4'
+[  11001] -> TX (fim da janela RX) + SYNC
+[  11201] TX 'msg 5' [erro injetado: truncada]
+[  12201] TX 'msg 6'
+[  13201] TX 'msg 7' [erro injetado: conteudo]
+[  14201] TX 'msg 8' [erro injetado: truncada]
+[  15201] TX 'msg 9'
+[  16001] -> RX (fim da janela TX)
+[  16002] -> RX (SYNC recebido, janela realinhada)
+[  16202] RX ok 'msg 5'
+[  17202] RX ok 'msg 6'
+[  18202] RX ok 'msg 7'
+[  19202] RX ok 'msg 8'
+[  20000] RESUMO estado=RX tx=10 rx_ok=9 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=2
+[  20201] RX ok 'msg 9'
+[  21002] -> TX (fim da janela RX) + SYNC
+[  21202] TX 'msg 10' [erro injetado: conteudo]
+[  22202] TX 'msg 11' [erro injetado: truncada]
+[  23202] TX 'msg 12'
+[  24202] TX 'msg 13' [erro injetado: conteudo]
+[  25202] TX 'msg 14' [erro injetado: truncada]
+[  26002] -> RX (fim da janela TX)
+[  26003] -> RX (SYNC recebido, janela realinhada)
+[  26203] RX ok 'msg 10'
+[  27203] RX ok 'msg 11'
+[  28203] RX ok 'msg 12'
+[  29203] RX ok 'msg 13'
+[  30000] RESUMO estado=RX tx=15 rx_ok=14 erro_crc=0 erro_tam=0 colisoes=0 ocupado=0 sync=3
+[  30203] RX ok 'msg 14'

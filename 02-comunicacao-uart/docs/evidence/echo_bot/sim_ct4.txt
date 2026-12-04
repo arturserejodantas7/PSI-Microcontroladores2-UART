@@ -1,0 +1,6 @@
+# Teste automatizado (tests/host): main.c do echo_bot com UART emulada
+# ct4 - Duas linhas seguidas (fila de mensagens)
+> enviado: "primeira\rsegunda\r"
+< recebido:
+Echo: primeira
+Echo: segunda

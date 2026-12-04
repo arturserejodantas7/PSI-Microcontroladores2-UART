@@ -1,0 +1,32 @@
+# Diagrama de sequencia - Echo Bot (cole em https://play.d2lang.com e exporte echo_bot.svg)
+shape: sequence_diagram
+
+pc: PC (terminal serial)
+uart: UART0 (driver)
+isr: ISR serial_cb
+fila: Fila uart_msgq
+main: Thread main
+
+main -> uart: "uart_irq_callback_user_data_set + uart_irq_rx_enable"
+main -> pc: "Hello! I'm your echo bot. / Tell me something and press enter:"
+
+"cada caractere digitado": {
+  pc -> uart: "caractere"
+  uart -> isr: "interrupcao RX"
+  isr -> isr: "rx_buf[pos++] = c (max. 31; excedente descartado)"
+}
+
+"Enter com linha nao vazia": {
+  pc -> uart: "\\r ou \\n"
+  uart -> isr: "interrupcao RX"
+  isr -> fila: "k_msgq_put(rx_buf) e pos = 0"
+  fila -> main: "k_msgq_get retorna a linha"
+  main -> uart: "uart_poll_out('Echo: ' + linha + '\\r\\n')"
+  uart -> pc: "Echo: Hello World!"
+}
+
+"Enter com linha vazia": {
+  pc -> uart: "\\r"
+  uart -> isr: "interrupcao RX"
+  isr -> isr: "pos == 0: ignora (nada e enviado)"
+}

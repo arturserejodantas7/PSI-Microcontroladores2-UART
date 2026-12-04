@@ -1,0 +1,20 @@
+# Teste automatizado (tests/host): main.c ORIGINAL do exemplo echo_bot (antes da correcao), UART emulada
+Hello! I'm your echo bot.
+Tell me something and press enter:
+
+>>> PC envia (ct1): Eco basico
+Echo: Hello World!
+
+>>> PC envia (ct2): Linha vazia (so Enter)
+
+>>> PC envia (ct3): Linha longa (50 caracteres, buffer de 32)
+Echo: <CR>AAAAAAAAAAAAAAAAAAAAAAAAABBBBB
+
+>>> PC envia (ct4): Duas linhas seguidas (fila de mensagens)
+Echo: primeira
+Echo: segunda
+
+>>> PC envia (ct5): Terminal que envia CR+LF no Enter
+Echo: um
+Echo: 
+dois
