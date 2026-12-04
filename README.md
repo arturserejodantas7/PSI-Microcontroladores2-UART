@@ -445,6 +445,11 @@ Trecho do log da placa B:
 Logs: T3 [A](03-sincronismo-colisao-integridade/results/sim_t3_integridade_modo3_placaA.txt) · [B](03-sincronismo-colisao-integridade/results/sim_t3_integridade_modo3_placaB.txt) ·
 regressão [A](03-sincronismo-colisao-integridade/results/sim_t4_regressao_modo3_placaA.txt) · [B](03-sincronismo-colisao-integridade/results/sim_t4_regressao_modo3_placaB.txt)
 
+#### 2.4 Evidências nas placas físicas
+
+Fotos e vídeos dos testes nas FRDM-KL25Z ficam na pasta [`evidencias-placa/`](evidencias-placa/). A
+lista de cada teste e o nome de cada arquivo estão no [README da pasta](evidencias-placa/README.md).
+
 ### Conclusões
 
 - **Sincronismo:** só o botão não basta, porque os relógios se afastam e uma placa pode ser
