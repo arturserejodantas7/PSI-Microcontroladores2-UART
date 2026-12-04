@@ -7,7 +7,7 @@
 | Integrante | Nº USP |
 |---|---|
 | Artur Serejo Dantas | 15441730 |
-| _(nome do(a) colega)_ | _(NUSP)_ |
+| Matheus Mendes| 17841153 |
 
 **Metodologia de testes:** os testes foram automatizados no PC. O código do firmware (`main.c` da
 Aula 10; `maquina.c` e `quadro.c` da Aula 12) é compilado com `gcc`, com a UART, o tempo e o LED
