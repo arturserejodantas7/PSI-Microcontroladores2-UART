@@ -1,16 +1,20 @@
 # Evidências nas placas físicas (FRDM-KL25Z)
 
-Fotos e vídeos dos testes feitos nas placas. Envie os arquivos para esta pasta pelo próprio site do
-GitHub (**Add file → Upload files**), usando os nomes abaixo. Arquivos de até 25 MB por upload.
+Os vídeos desta pasta vieram do repositório de **Yuri Simões**,
+[Sincronismo-Deteccao-de-Colisao-e-Integridade](https://github.com/Yuri-Simoes11/Sincronismo-Deteccao-de-Colisao-e-Integridade/tree/main/validacao_e_testes/evidencias).
+Eles foram gravados com o **firmware daquele repositório** (`src/main.c` de lá), que implementa os mesmos
+requisitos da Aula 12 com outra lógica e outras indicações de LED. Por isso as cores e os tempos dos vídeos
+**não seguem** a tabela de LEDs do README principal.
 
-| Teste | O que registrar | Nome do arquivo |
+| Vídeo | O que mostra (segundo o repositório de origem) | Relação com este trabalho |
 |---|---|---|
-| Atividade 1 – bateria | foto da tela com o resultado da bateria (19/19) | `a1_bateria.jpg` |
-| Atividade 1 – PWM | foto do LED com brilhos diferentes | `a1_pwm.jpg` |
-| Aula 10 – Echo Bot | foto/print do terminal com CT1 a CT5 | `a10_echo.jpg` |
-| Aula 10 – TX/RX 5 s | foto/print do terminal com Loop / RX enabled / Data | `a10_txrx.jpg` |
-| Aula 12 – T1 sincronismo | vídeo: botão de A, A azul / B verde, alternando a cada 5 s | `t1_sincronismo.mp4` |
-| Aula 12 – T2 colisão (modo 2) | vídeo: botão de B no TX de A, A fica vermelho e depois volta a alternar | `t2_colisao_modo2.mp4` |
-| Aula 12 – T2 comparação (modo 1) | vídeo: as duas placas azuis ao mesmo tempo | `t2_colisao_modo1.mp4` |
-| Aula 12 – T3 integridade | vídeo: LED de B branco, magenta, magenta | `t3_integridade.mp4` |
-| Montagem | foto das duas placas ligadas (TX/RX cruzados, GND, botões) | `montagem.jpg` |
+| [`TesteUmBotao.mp4`](TesteUmBotao.mp4) | Sincronismo por botão: as placas alternam TX/RX de forma consistente | T1 – sincronismo por botão |
+| [`TesteComunicacao.mp4`](TesteComunicacao.mp4) | Alternância TX/RX funcionando, vista pelo terminal serial | Aula 10 – TX/RX de 5 s |
+| [`TesteEnvioRecebimento.mp4`](TesteEnvioRecebimento.mp4) | Envio de uma mensagem padrão, recebida pela UART das duas placas | Comunicação entre as placas |
+| [`TesteCicloBasico.mp4`](TesteCicloBasico.mp4) | Ciclo completo sem perda de dados, com os estados corretos | T1 + T3 – ciclo e integridade |
+| [`TesteColisao.mp4`](TesteColisao.mp4) | Colisão provocada; as placas detectam e se reinicializam | T2 – detecção de colisão |
+| [`TesteConexaoRompida.mp4`](TesteConexaoRompida.mp4) | Fio desconectado: as placas não entram em conflito | Pergunta "e se o fio soltar?" |
+| [`TesteReinicializacaoForcada.mp4`](TesteReinicializacaoForcada.mp4) | Reset de uma placa: só volta ao normal após apertar o botão da outra (resultado parcial) | Motivação do sincronismo periódico |
+
+O firmware **deste** repositório (`03-sincronismo-colisao-integridade/`) foi validado pelos testes
+automatizados descritos no README principal (seção 2 da Aula 12).
