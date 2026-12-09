@@ -1,7 +1,7 @@
 # Evidências nas placas físicas (FRDM-KL25Z)
 
 
-| Vídeo | O que mostra | Relação com este trabalho |
+| Vídeo | O que mostra | Relação com o Projeto |
 |---|---|---|
 | [`TesteUmBotao.mp4`](TesteUmBotao.mp4) | Sincronismo por botão: as placas alternam TX/RX de forma consistente | T1 – sincronismo por botão |
 | [`TesteComunicacao.mp4`](TesteComunicacao.mp4) | Alternância TX/RX funcionando, vista pelo terminal serial | Aula 10 – TX/RX de 5 s |
